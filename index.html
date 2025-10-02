@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Healthy Kids — Ultra Interactive (Revamped)</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --accent:#00b894; --accent2:#6c5ce7; --pink:#fd79a8; --gold:#ffd166;
+    --muted:#546e7a; --card-radius:16px; --shadow: 0 12px 30px rgba(10,30,10,0.08);
+    --max-width:1200px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Arial;
+    background:linear-gradient(120deg,#fff7ef 0%, #f0fff4 45%, #f8f7ff 100%);
+    color:#082018;line-height:1.35;-webkit-font-smoothing:antialiased;
+  }
+
+  /* TOPBAR */
+  header.topbar{position:sticky;top:0;z-index:9999;background:linear-gradient(90deg,var(--accent),var(--accent2));color:white;padding:12px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 6px 18px rgba(0,0,0,0.12)}
+  .logo{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,#ffe29f,#ffa99f);display:flex;align-items:center;justify-content:center;font-weight:800;color:#2b2b2b;font-size:20px;box-shadow:0 6px 18px rgba(0,0,0,0.12)}
+  .brand{display:flex;flex-direction:column;line-height:1}
+  .brand h1{margin:0;font-size:18px}
+  .brand span{font-size:12px;opacity:0.95}
+  nav.topnav{margin-left:auto;display:flex;gap:10px;align-items:center}
+  nav.topnav button{background:rgba(255,255,255,0.12);border:0;padding:8px 12px;border-radius:10px;color:white;font-weight:700;cursor:pointer}
+  nav.topnav button:hover{background:rgba(255,255,255,0.22)}
+
+  main{max-width:var(--max-width);margin:28px auto;padding:0 18px}
+
+/* HERO */
+  .hero{border-radius:20px;overflow:hidden;position:relative;display:grid;grid-template-columns: 1fr 420px;gap:0;align-items:stretch;box-shadow:var(--shadow)}
+  @media(max-width:980px){ .hero{grid-template-columns:1fr} }
+  .hero-left{background:url('https://images.unsplash.com/photo-1543353071-087092ec3939?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;min-height:360px;position:relative;padding:40px;color:white;display:flex;flex-direction:column;justify:center}
+  .hero-left::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg, rgba(6,20,12,0.45), rgba(0,0,0,0.12));}
+  .hero-left .hero-body{position:relative;z-index:2;max-width:700px;}
+  .kicker{display:inline-block;background:var(--gold);color:#2b2b2b;padding:8px 12px;border-radius:999px;font-weight:800;margin-bottom:12px}
+  .hero-left h2{margin:0 0 10px;font-size:36px;line-height:1.05}
+  .hero-left p{margin:0 0 18px;font-weight:600;opacity:0.95}
+
+  .hero-right{background:linear-gradient(180deg,rgba(255,255,255,0.95),rgba(255,255,255,0.98));padding:18px;border-left:4px solid rgba(0,0,0,0.03);display:flex;flex-direction:column;gap:12px;align-items:stretch}
+  .badge-row{display:flex;gap:8px;flex-wrap:wrap}
+  .badge{background:white;padding:10px;border-radius:12px;box-shadow:0 6px 18px rgba(10,30,10,0.06);display:flex;gap:8px;align-items:center}
+  .badge img{width:44px;height:44px;border-radius:8px;object-fit:cover}
+  .cta-row{display:flex;gap:10px;margin-top:auto}
+  .btn{background:linear-gradient(90deg,var(--accent),#2ecc71);color:white;border:0;padding:10px 14px;border-radius:12px;font-weight:800;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,0.12)}
+  .btn.secondary{background:linear-gradient(90deg,#ff7675,#fd79a8)}
+
+/* STICKERS */
+  .stickers{position:relative}
+  .sticker{position:absolute;width:84px;height:84px;border-radius:18px;padding:8px;background:linear-gradient(180deg,white, rgba(255,255,255,0.85));box-shadow:0 12px 30px rgba(0,0,0,0.12);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;color:#2b2b2b}
+  .st1{top:18px;left:18px} .st2{bottom:18px;right:18px} .st3{top:120px;right:36px}
+
+/* SECTIONS */
+  section.block{margin-top:28px;padding:22px;border-radius:16px;background:linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.99));box-shadow:var(--shadow)}
+  section.block h3{margin:0 0 14px;font-size:20px;color:var(--pink);font-weight:800}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:980px){.grid{grid-template-columns:repeat(1,1fr)}}
+
+  .card{background:white;border-radius:14px;overflow:hidden;box-shadow:0 8px 20px rgba(10,30,10,0.06);transition:transform .25s, box-shadow .25s}
+  .card:hover{transform:translateY(-10px);box-shadow:0 18px 50px rgba(10,30,10,0.12)}
+  .card .media{height:150px;object-fit:cover;width:100%}
+  .card .body{padding:12px 14px}
+  .card h4{margin:0 0 8px;font-size:18px}
+  .card p.small{margin:0;color:var(--muted);font-size:13px}
+
+/* LAYOUT */
+  .two-col{display:grid;grid-template-columns:1fr 420px;gap:18px}
+  @media(max-width:980px){.two-col{grid-template-columns:1fr}}
+
+/* MEAL BUILDER */
+  .meals-list{display:flex;flex-direction:column;gap:8px;padding:8px}
+  .meal-item{display:flex;gap:10px;align-items:center;background:#f6fffa;border-radius:10px;padding:8px;cursor:grab}
+  .meal-item img{width:60px;height:48px;object-fit:cover;border-radius:8px}
+  .plate{min-height:150px;border-radius:12px;background:linear-gradient(180deg,#fff,#f1fef5);padding:12px;border:3px dashed rgba(0,0,0,0.06);display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+  .chip{background:linear-gradient(90deg,#ffecd2,#ffd6a5);padding:8px 10px;border-radius:999px;font-weight:700;box-shadow:0 8px 20px rgba(0,0,0,0.06)}
+
+/* QUIZ */
+  .quiz-choices{display:flex;flex-direction:column;gap:10px}
+  .choice{background:#fff;padding:12px;border-radius:12px;border:2px solid rgba(0,0,0,0.05);cursor:pointer;font-weight:700}
+  .choice.correct{border-color:var(--accent);background:linear-gradient(90deg,#dfffe6,#e8fff7)}
+  .choice.wrong{border-color:#ff7675;background:linear-gradient(90deg,#ffdfe0,#fff0f1)}
+
+/* TIMER */
+  .timer{display:flex;flex-direction:column;gap:8px;align-items:center}
+  .time-display{font-size:48px;font-weight:900;color:#2b2b2b}
+  .work-btn{background:linear-gradient(90deg,#00b894,#55efc4);border:0;padding:10px 16px;border-radius:10px;font-weight:900;color:white;cursor:pointer}
+
+/* MEMORY MATCH */
+  .board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  @media(max-width:980px){.board{grid-template-columns:repeat(3,1fr)}}
+  .card-face{background:#fff;border-radius:10px;padding:12px;display:flex;align-items:center;justify-content:center;font-size:18px;height:90px;cursor:pointer;box-shadow:0 8px 18px rgba(0,0,0,0.06)}
+  .card-face .back-emoji{font-size:28px;opacity:0.95}
+
+/* FOOTER */
+  footer{margin:40px 0 60px;text-align:center;color:#fff;background:linear-gradient(90deg,var(--accent2),var(--accent));padding:20px;border-radius:12px;font-weight:700}
+  footer small{display:block;font-weight:400;margin-top:6px;opacity:0.9}
+  .muted{color:var(--muted);font-size:13px}
+  .center{text-align:center}
+  .hide-el{display:none}
+  /* print specific */
+  @media print {
+    nav.topnav, .btn, .sticker, .hero-right, .card .media, .card:hover { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar" role="banner">
+  <div class="logo">Y6</div>
+  <div class="brand">
+    <h1>Healthy Kids — Ultra Site</h1>
+    <span>Fun food, fun fitness — made by Y6</span>
+  </div>
+
+  <nav class="topnav" role="navigation" aria-label="Main">
+    <button onclick="scrollToSection('meals')">Meals</button>
+    <button onclick="scrollToSection('games')">Games</button>
+    <button onclick="scrollToSection('planner')">Planner</button>
+    <button onclick="printWeeklyPlan()">Print Plan</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" aria-label="Introduction hero">
+    <div class="hero-left">
+      <div class="hero-body">
+        <div class="kicker">Learn • Play • Grow</div>
+        <h2>Eat bright. Play outside. Be strong.</h2>
+        <p>Welcome! This website teaches kids about healthy food and fun exercises with games, videos, and cool stickers.</p>
+        <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn" onclick="scrollToSection('meals')">Start: Build a Meal</button>
+          <button class="btn secondary" onclick="scrollToSection('quiz')">Play Quiz</button>
+        </div>
+      </div>
+
+      <div class="stickers">
+        <div class="sticker st1">🏆<div style="font-size:11px;margin-top:4px">Try 3 games</div></div>
+        <div class="sticker st2">🥦<div style="font-size:11px;margin-top:4px">Eat color</div></div>
+        <div class="sticker st3">🎵<div style="font-size:11px;margin-top:4px">Have fun</div></div>
+      </div>
+    </div>
+
+    <aside class="hero-right" aria-label="Quick highlights">
+      <div class="badge-row">
+        <div class="badge"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=400&q=70" alt="veg" onerror="this.src=placeholderSmall"><div style="font-size:13px">Veggie Power</div></div>
+        <div class="badge"><img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=400&q=70" alt="fruit" onerror="this.src=placeholderSmall"><div style="font-size:13px">Fruity Start</div></div>
+      </div>
+
+      <div style="margin-top:8px" class="center muted">Watch: quick kid workout</div>
+      <div style="margin-top:8px">
+        <div style="position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden">
+          <!-- reliable kids workout: "Cosmic Kids" example -->
+          <iframe id="heroVideo" src="https://www.youtube.com/embed/d3LPrhI0v-w" style="position:absolute;inset:0;border:0;width:100%;height:100%" title="Kids workout" allowfullscreen></iframe>
+        </div>
+      </div>
+
+      <div style="margin-top:12px" class="center muted">Badges you can earn</div>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <div style="flex:1;background:linear-gradient(90deg,#ffd6a5,#ffe29f);padding:8px;border-radius:10px;text-align:center;font-weight:800">Snack Star</div>
+        <div style="flex:1;background:linear-gradient(90deg,#d6f5ff,#bfe9ff);padding:8px;border-radius:10px;text-align:center;font-weight:800">Move Hero</div>
+      </div>
+
+    </aside>
+  </section>
+
+  <!-- MEAL BUILDER & GAMES -->
+  <section id="meals" class="block" aria-labelledby="mealsTitle">
+    <h3 id="mealsTitle">Build a Healthy Plate — Drag food onto the plate</h3>
+    <div class="two-col">
+      <div>
+        <p class="muted">Drag the food stickers onto the plate to make a healthy meal. Try to include protein, veg, fruit & whole grain.</p>
+        <div style="margin-top:12px" class="card">
+          <div style="display:flex;gap:12px;padding:12px">
+            <div style="flex:1">
+              <div class="meals-list" id="mealsList">
+                <!-- meal items (draggable) -->
+                <div class="meal-item" draggable="true" data-food="Oatmeal" data-type="grain" ondragstart="dragStart(event)">
+                  <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=400&q=70" alt="oatmeal" onerror="this.src=placeholderSmall"> Oatmeal
+                </div>
+                <div class="meal-item" draggable="true" data-food="Grilled Chicken" data-type="protein" ondragstart="dragStart(event)">
+                  <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=400&q=70" alt="chicken" onerror="this.src=placeholderSmall"> Grilled Chicken
+                </div>
+                <div class="meal-item" draggable="true" data-food="Mixed Veggies" data-type="veg" ondragstart="dragStart(event)">
+                  <img src="https://images.unsplash.com/photo-1547516508-e910f210f1f3?auto=format&fit=crop&w=400&q=70" alt="veggies" onerror="this.src=placeholderSmall"> Mixed Veggies
+                </div>
+                <div class="meal-item" draggable="true" data-food="Apple Slices" data-type="fruit" ondragstart="dragStart(event)">
+                  <img src="https://images.unsplash.com/photo-1547516508-e910f210f1f3?auto=format&fit=crop&w=400&q=70" alt="apple" onerror="this.src=placeholderSmall"> Apple
+                </div>
+                <div class="meal-item" draggable="true" data-food="Yogurt" data-type="dairy" ondragstart="dragStart(event)">
+                  <img src="https://images.unsplash.com/photo-1613145993483-3b3a0dbf6e14?auto=format&fit=crop&w=400&q=70" alt="yogurt" onerror="this.src=placeholderSmall"> Yogurt
+                </div>
+                <div class="meal-item" draggable="true" data-food="Whole Wheat Bread" data-type="grain" ondragstart="dragStart(event)">
+                  <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=400&q=70" alt="bread" onerror="this.src=placeholderSmall"> Whole Bread
+                </div>
+              </div>
+
+              <div style="margin-top:10px;display:flex;gap:8px">
+                <button class="btn" onclick="clearPlate()">Clear Plate</button>
+                <button class="btn secondary" onclick="checkPlate()">Check Plate</button>
+              </div>
+            </div>
+
+            <div style="width:260px">
+              <div style="font-weight:800;margin-bottom:8px">My Plate</div>
+              <div id="plate" class="plate" ondragover="allowDrop(event)" ondrop="dropToPlate(event)" aria-label="Drop food here">
+                <div class="muted" style="width:100%">(Drop food here)</div>
+              </div>
+              <div class="muted" style="margin-top:8px">Tip: include at least 3 food groups (protein, veg, grain/fruit)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="card" style="padding:14px">
+          <h4>Quick Games</h4>
+          <p class="small muted">Fun & short — play them in class or home.</p>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+            <button class="btn" onclick="scrollToSection('games')">Play Quiz</button>
+            <button class="btn secondary" onclick="scrollToSection('workout')">Start Workout Timer</button>
+            <button class="btn" onclick="scrollToSection('memory')">Matching Game</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px;padding:12px">
+          <h4>Video: How to make a smoothie</h4>
+          <div style="position:relative;padding-top:56.25%;border-radius:10px;overflow:hidden">
+            <iframe src="https://www.youtube.com/embed/8KQ7DvF2Q-4" style="position:absolute;inset:0;border:0;" title="Smoothie recipe" allowfullscreen></iframe>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+  </section>
+
+  <!-- GAMES -->
+  <section id="games" class="block" aria-labelledby="gamesTitle">
+    <h3 id="gamesTitle">Games & Learning</h3>
+
+    <div class="grid">
+      <!-- QUIZ -->
+      <div class="card">
+        <div class="body" style="padding:18px">
+          <h4>🧠 Quick Quiz</h4>
+          <p class="small muted">Choose the correct answer — score stars!</p>
+          <div id="quizArea" style="margin-top:12px">
+            <div id="qText" style="font-weight:800">Which food is a healthy snack?</div>
+            <div class="quiz-choices" id="choices"></div>
+            <div style="margin-top:12px;display:flex;gap:8px">
+              <button class="btn" onclick="nextQuestion()">Next</button>
+              <div id="quizScore" style="margin-left:auto;font-weight:800">Score: 0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TIMER / WORKOUT -->
+      <div class="card">
+        <div class="body" style="padding:18px">
+          <h4>🏃 Workout Timer</h4>
+          <p class="small muted">Set a short minute workout and count jumps!</p>
+          <div style="margin-top:10px" class="timer">
+            <div style="display:flex;gap:8px;align-items:center">
+              <label>Minutes:</label>
+              <input id="minutes" type="number" min="0" max="10" value="0" style="width:60px;padding:6px;border-radius:8px;border:1px solid #ddd">
+              <label>Seconds:</label>
+              <input id="seconds" type="number" min="0" max="59" value="30" style="width:60px;padding:6px;border-radius:8px;border:1px solid #ddd">
+            </div>
+            <div class="time-display" id="timeDisplay">00:30</div>
+            <div style="display:flex;gap:8px">
+              <button class="work-btn" onclick="startTimer()">Start</button>
+              <button class="work-btn" style="background:linear-gradient(90deg,#ff7675,#ff9a9e)" onclick="stopTimer()">Stop</button>
+            </div>
+            <div class="muted" style="margin-top:8px">Tip: do jumping jacks during the timer — have fun!</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MEMORY MATCH -->
+      <div class="card" style="grid-column: span 3;">
+        <div class="body" style="padding:18px">
+          <h4 id="memory">🧩 Matching Game</h4>
+          <p class="small muted">Match the food to the correct activity or benefit. Click cards to flip.</p>
+          <div id="board" class="board" style="margin-top:12px"></div>
+          <div style="margin-top:10px;display:flex;gap:8px">
+            <button class="btn" onclick="initBoard()">Restart Game</button>
+            <div id="matchStatus" style="margin-left:auto;font-weight:800"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- WORKOUT -->
+  <section id="workout" class="block">
+    <h3>Workout Practice</h3>
+    <div class="grid">
+      <div class="card">
+        <div class="body">
+          <h4>Mini Moves</h4>
+          <p class="small muted">Pick a move and do 10–20 reps!</p>
+          <ul>
+            <li><strong>Jumping Jacks</strong> — great cardio</li>
+            <li><strong>Squats</strong> — strong legs</li>
+            <li><strong>Arm Circles</strong> — shoulder mobility</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <div class="body">
+          <h4>Record Your Moves</h4>
+          <p class="small muted">Click to add a score — track progress.</p>
+          <div style="display:flex;gap:8px">
+            <button class="btn" onclick="addScore(1)">+1</button>
+            <button class="btn" onclick="addScore(5)">+5</button>
+            <div id="scoreDisplay" style="font-weight:900;margin-left:auto">0</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANNER (printable) -->
+  <section id="planner" class="block">
+    <h3>Weekly Planner — Drag & Drop Meals (Printable)</h3>
+    <div style="margin-bottom:10px" class="muted">Drag from the meals list into any day. Click print to save as PDF for parents.</div>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <div style="flex:1;min-width:260px">
+        <div style="background:#fff;padding:12px;border-radius:12px">
+          <strong>Meals Library</strong>
+          <div style="margin-top:8px" id="plannerMeals">
+            <div class="meal-item" draggable="true" data-food="Eggs & Toast" ondragstart="dragStart(event)">🍳 Eggs & Toast</div>
+            <div class="meal-item" draggable="true" data-food="Rice & Veggies" ondragstart="dragStart(event)">🍚 Rice & Veggies</div>
+            <div class="meal-item" draggable="true" data-food="Sandwich & Fruits" ondragstart="dragStart(event)">🥪 Sandwich</div>
+            <div class="meal-item" draggable="true" data-food="Grilled Chicken" ondragstart="dragStart(event)">🍗 Grilled Chicken</div>
+            <div class="meal-item" draggable="true" data-food="Smoothie" ondragstart="dragStart(event)">🥤 Smoothie</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="flex:2;min-width:360px">
+        <div style="background:#fff;padding:12px;border-radius:12px">
+          <div style="display:flex;gap:8px;align-items:center">
+            <strong style="flex:1">Planner Grid</strong>
+            <button class="btn" onclick="printWeeklyPlan()">Print</button>
+            <button class="btn secondary" onclick="clearPlanner()">Clear</button>
+          </div>
+          <div style="margin-top:8px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px">
+            <div ondragover="allowDrop(event)" ondrop="dropToPlanner(event)" data-day="Mon" class="plate" id="Mon"><strong>Monday</strong></div>
+            <div ondragover="allowDrop(event)" ondrop="dropToPlanner(event)" data-day="Tue" class="plate" id="Tue"><strong>Tuesday</strong></div>
+            <div ondragover="allowDrop(event)" ondrop="dropToPlanner(event)" data-day="Wed" class="plate" id="Wed"><strong>Wednesday</strong></div>
+            <div ondragover="allowDrop(event)" ondrop="dropToPlanner(event)" data-day="Thu" class="plate" id="Thu"><strong>Thursday</strong></div>
+            <div ondragover="allowDrop(event)" ondrop="dropToPlanner(event)" data-day="Fri" class="plate" id="Fri"><strong>Friday</strong></div>
+            <div ondragover="allowDrop(event)" ondrop="dropToPlanner(event)" data-day="Sat" class="plate" id="Sat"><strong>Saturday</strong></div>
+            <div ondragover="allowDrop(event)" ondrop="dropToPlanner(event)" data-day="Sun" class="plate" id="Sun"><strong>Sunday</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  🌟 Created by Y6 — Healthy Kids Ultra Site 🌟
+  <small>Made for Year 3 — fun, safe, and easy to use.</small>
+</footer>
+
+<script>
+/* -------------------------
+   Constants & placeholders
+   ------------------------- */
+const placeholder = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+  `<svg xmlns='http://www.w3.org/2000/svg' width='400' height='260'>
+     <rect width='100%' height='100%' fill='#f0f4f3' />
+     <text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='20' fill='#9aa9a5'>Image unavailable</text>
+   </svg>`);
+const placeholderSmall = placeholder;
+
+/* -------------------------
+   Helpers
+   ------------------------- */
+function scrollToSection(id){ const el=document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth',block:'center'}); }
+
+/* -------------------------
+   Drag & Drop (meals & planner)
+   ------------------------- */
+let draggedFood = null;
+function dragStart(e){ draggedFood = e.currentTarget.dataset.food || e.currentTarget.textContent.trim(); e.dataTransfer.setData('text/plain', draggedFood); e.dataTransfer.effectAllowed = 'copy'; }
+function allowDrop(e){ e.preventDefault(); if(e.currentTarget) e.currentTarget.classList.add('drag-over'); }
+function dropToPlate(e){ e.preventDefault(); if(e.currentTarget) e.currentTarget.classList.remove('drag-over'); const data = e.dataTransfer.getData('text/plain') || draggedFood || 'Food'; const chip = document.createElement('div'); chip.className='chip'; chip.textContent = data; e.currentTarget.appendChild(chip); }
+function clearPlate(){ document.querySelectorAll('#plate .chip').forEach(c=>c.remove()); }
+function checkPlate(){ const chips = Array.from(document.querySelectorAll('#plate .chip')).map(c=>c.textContent.toLowerCase()); let score = 0; if(chips.some(t=>t.includes('chicken')||t.includes('yogurt')||t.includes('eggs'))) score++; if(chips.some(t=>t.includes('vegg')||t.includes('salad')||t.includes('apple'))) score++; if(chips.some(t=>t.includes('oat')||t.includes('bread')||t.includes('rice'))) score++; alert('Plate check: you included ' + score + ' healthy groups (goal: 3).'); }
+
+/* Planner drop */
+function dropToPlanner(e){ e.preventDefault(); if(e.currentTarget) e.currentTarget.classList.remove('drag-over'); const data = e.dataTransfer.getData('text/plain') || draggedFood || 'Meal'; const div = document.createElement('div'); div.textContent = data; div.className = 'chip'; e.currentTarget.appendChild(div); }
+function clearPlanner(){ document.querySelectorAll('#Mon,#Tue,#Wed,#Thu,#Fri,#Sat,#Sun').forEach(d=>d.querySelectorAll('.chip').forEach(c=>c.remove())); }
+
+/* Print weekly plan: open printable window with clean styles */
+function printWeeklyPlan(){
+  const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const plan = days.map(d => {
+    const el = document.getElementById(d);
+    const items = el ? Array.from(el.querySelectorAll('.chip')).map(c => c.textContent) : [];
+    return {day: d, items};
+  });
+  // build HTML
+  const html = `<!doctype html><html><head><meta charset="utf-8"><title>Weekly Plan</title>
+    <style>
+      body{font-family:Arial,Helvetica,sans-serif;padding:20px;color:#072017}
+      h1{text-align:center}
+      .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:800px;margin:20px auto}
+      .day{border:2px solid #2fb66a;border-radius:8px;padding:12px;background:#f7fff6}
+      .day h3{margin:0 0 8px}
+      .item{background:#fff;padding:6px;border-radius:8px;margin:6px 0;display:inline-block}
+      @media print{ .grid{max-width:100%} }
+    </style></head><body><h1>Weekly Meal Planner — Created by Y6</h1><div class="grid">` +
+    plan.map(p => `<div class="day"><h3>${p.day}</h3>` + (p.items.length ? p.items.map(i => `<div class="item">${i}</div>`).join('') : '<div class="item">—</div>') + `</div>`).join('') +
+    `</div><p style="text-align:center;margin-top:24px">Saved from Healthy Kids — print or save as PDF</p></body></html>`;
+  const w = window.open('', '_blank', 'noopener');
+  if(!w){ alert('Popup blocked. Allow popups to print.'); return; }
+  w.document.open();
+  w.document.write(html);
+  w.document.close();
+  // small delay to allow render then print
+  setTimeout(()=>{ w.print(); }, 350);
+}
+
+/* -------------------------
+   Quiz
+   ------------------------- */
+const quizQuestions = [
+  {q:'Which is the best snack?', choices:['Chocolate bar','Apple slices','Soda','Candy'], answer:1},
+  {q:'Which helps build muscles?', choices:['Chocolate','Grilled chicken','French fries','Soda'], answer:1},
+  {q:'Which is a good drink after exercise?', choices:['Water','Soda','Milkshake','Energy drink'], answer:0}
+];
+let quizIndex=0, quizScore=0;
+function renderQuiz(){
+  const q = quizQuestions[quizIndex];
+  document.getElementById('qText').textContent = q.q;
+  const choices = document.getElementById('choices'); choices.innerHTML='';
+  q.choices.forEach((c,i)=>{ const btn = document.createElement('div'); btn.className='choice'; btn.textContent=c; btn.onclick=()=>selectChoice(i,btn); choices.appendChild(btn); });
+}
+function selectChoice(i,el){
+  const q = quizQuestions[quizIndex];
+  const all = document.querySelectorAll('#choices .choice');
+  if(i===q.answer){ el.classList.add('correct'); quizScore++; } else { el.classList.add('wrong'); all[q.answer].classList.add('correct'); }
+  document.getElementById('quizScore').textContent = 'Score: ' + quizScore;
+  all.forEach(x=>x.onclick=null);
+}
+function nextQuestion(){ quizIndex = (quizIndex+1) % quizQuestions.length; renderQuiz(); }
+renderQuiz();
+
+/* -------------------------
+   Timer
+   ------------------------- */
+let timerId=null;
+function formatTime(s){ return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0'); }
+function startTimer(){
+  const m = parseInt(document.getElementById('minutes').value||0);
+  const s = parseInt(document.getElementById('seconds').value||0);
+  let total = m*60 + s; if(total<=0) return alert('Set minutes or seconds');
+  document.getElementById('timeDisplay').textContent = formatTime(total);
+  clearInterval(timerId);
+  timerId = setInterval(()=>{ total--; document.getElementById('timeDisplay').textContent = formatTime(total); if(total<=0){ clearInterval(timerId); beep(); alert('Great job! Time is up — high five! ✋'); } },1000);
+}
+function stopTimer(){ clearInterval(timerId); document.getElementById('timeDisplay').textContent = '00:00'; }
+function beep(){ try{ const ctx = new (window.AudioContext || window.webkitAudioContext)(); const o = ctx.createOscillator(); const g = ctx.createGain(); o.connect(g); g.connect(ctx.destination); o.type='sine'; o.frequency.value=880; g.gain.value=0.03; o.start(); setTimeout(()=>o.stop(),220); }catch(e){} }
+
+/* -------------------------
+   Matching game (robust)
+   ------------------------- */
+const pairs = [
+  {id:1,name:'Apple',img:'https://images.unsplash.com/photo-1547516508-e910f210f1f3?auto=format&fit=crop&w=200&q=70'},
+  {id:2,name:'Jump',img:'https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=200&q=70'},
+  {id:3,name:'Carrot',img:'https://images.unsplash.com/photo-1506806732259-39c2d0268443?auto=format&fit=crop&w=200&q=70'},
+  {id:4,name:'Run',img:'https://images.unsplash.com/photo-1605296867424-35fc25c9212e?auto=format&fit=crop&w=200&q=70'},
+  {id:5,name:'Bread',img:'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=200&q=70'},
+  {id:6,name:'Ball',img:'https://images.unsplash.com/photo-1508923567004-3a6b8004f3d1?auto=format&fit=crop&w=200&q=70'}
+];
+let boardState=[], picked=[], matches=0;
+function createCardBackContent(){ const wrapper = document.createElement('div'); wrapper.innerHTML = "<div class='back-emoji'>🍽</div>"; return wrapper; }
+function initBoard(){ preloadAndFix(pairs.map(p=>p.img), buildBoard); }
+function buildBoard(){
+  boardState=[]; pairs.forEach(p=>{ boardState.push({type:'img',id:p.id,content:p.img}); boardState.push({type:'txt',id:p.id,content:p.name}); });
+  boardState.sort(()=>Math.random()-0.5);
+  const board = document.getElementById('board'); board.innerHTML='';
+  boardState.forEach((c,idx)=>{ const card = document.createElement('div'); card.className='card-face hide'; card.dataset.idx=idx; card.onclick = ()=>flipCard(card,idx); card.appendChild(createCardBackContent()); board.appendChild(card); });
+  matches=0; document.getElementById('matchStatus').textContent = '';
+}
+function flipCard(card,idx){
+  if(picked.length>=2) return;
+  const data = boardState[idx]; card.innerHTML=''; if(data.type==='img'){ const img=document.createElement('img'); img.src=data.content; img.alt=data.id; img.style.width='60px'; img.style.height='60px'; img.style.objectFit='cover'; img.style.borderRadius='8px'; img.onerror = ()=>{ img.src = placeholderSmall }; card.appendChild(img); } else { const span=document.createElement('div'); span.textContent=data.content; span.style.fontWeight='800'; span.style.fontSize='16px'; card.appendChild(span); }
+  picked.push({idx,card,data});
+  if(picked.length===2){
+    const [a,b] = picked;
+    if(a.data.id === b.data.id){
+      a.card.style.background = 'linear-gradient(90deg,#dfffe6,#e8fff7)'; b.card.style.background = 'linear-gradient(90deg,#dfffe6,#e8fff7)'; matches++; document.getElementById('matchStatus').textContent = 'Matches: ' + matches; picked=[];
+      if(matches === pairs.length) setTimeout(()=>alert('Amazing! You matched all pairs 🎉'),200);
+    } else {
+      setTimeout(()=>{ a.card.innerHTML=''; b.card.innerHTML=''; a.card.appendChild(createCardBackContent()); b.card.appendChild(createCardBackContent()); picked=[]; },800);
+    }
+  }
+}
+initBoard();
+
+/* small score */
+let moveScore = 0; function addScore(n){ moveScore += n; document.getElementById('scoreDisplay').textContent = moveScore; }
+
+/* -------------------------
+   Preloader & robust image fallbacks
+   ------------------------- */
+const criticalImages = [
+  'https://images.unsplash.com/photo-1543353071-087092ec3939?auto=format&fit=crop&w=1600&q=80',
+  'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1200&q=70',
+  'https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1200&q=70',
+  'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1200&q=70'
+];
+function preloadAndFix(urls, cb){
+  let loaded = 0;
+  if(!urls || urls.length===0){ cb && cb(); return; }
+  urls.forEach((u)=>{ const img = new Image(); img.onload = ()=>{ if(++loaded === urls.length) cb && cb(); }; img.onerror = ()=>{ if(++loaded === urls.length) cb && cb(); img.src = placeholderSmall; }; img.src = u; });
+}
+/* Ensure all <img> elements get fallback handler */
+function addFallbacksToImgs(){ document.querySelectorAll('img').forEach(img=>{ img.onerror = () => { img.onerror = null; img.src = placeholderSmall; }; }); }
+
+/* Run fallback setup after DOM ready */
+document.addEventListener('DOMContentLoaded', ()=>{ addFallbacksToImgs(); preloadAndFix(criticalImages, ()=>{}); });
+
+/* accessibility: ctrl/cmd+p prints planner */
+document.addEventListener('keydown', (e)=>{ if(e.key==='p' && (e.ctrlKey||e.metaKey)) { e.preventDefault(); printWeeklyPlan(); } });
+
+</script>
+</body>
+</html>
